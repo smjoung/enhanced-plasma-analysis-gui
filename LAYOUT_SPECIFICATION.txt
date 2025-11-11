@@ -1,0 +1,162 @@
+PANEL LAYOUT SPECIFICATION
+==========================
+
+Correct 3-Column Layout (as per your specification):
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         PLASMA ANALYSIS GUI                              │
+│  [Time 1] [Time 2] [Radial] [Reset Times] [Reset Radial]               │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────┬──────────────────┬──────────────────┐
+│   COLUMN 1       │   COLUMN 2       │   COLUMN 3       │
+│   (Overview)     │   (Radial)       │   (Poloidal)     │
+├──────────────────┼──────────────────┼──────────────────┤
+│                  │                  │                  │
+│   Fig. (1)       │   Fig. (6)       │   Fig. (13)      │
+│   Data signal    │   ch^R (time₁)   │   ch^θ (time₁)   │
+│   (clickable)    │                  │                  │
+├──────────────────┼──────────────────┼──────────────────┤
+│                  │                  │                  │
+│   Fig. (2)       │   Fig. (7)       │   Fig. (14)      │
+│   α^R            │   S_R (time₁)    │   S_θ (time₁)    │
+│                  │                  │                  │
+├──────────────────┼──────────────────┼──────────────────┤
+│                  │                  │                  │
+│   Fig. (3)       │   Fig. (8)       │   Fig. (15)      │
+│   pELM           │   μ^R, σ^R       │   μ^θ, σ^θ       │
+│                  │   (time₁)        │   (time₁)        │
+├──────────────────┼──────────────────┼──────────────────┤
+│                  │                  │                  │
+│                  │   Fig. (9)       │   Fig. (16)      │
+│   Fig. (4)       │   ch^R (time₂)   │   ch^θ (time₂)   │
+│   Gamma contour  │                  │                  │
+│   (clickable)    ├──────────────────┼──────────────────┤
+│                  │                  │                  │
+├──────────────────┤   Fig. (10)      │   Fig. (17)      │
+│                  │   S_R (time₂)    │   S_θ (time₂)    │
+│                  │                  │                  │
+│   Fig. (5)       ├──────────────────┼──────────────────┤
+│   Gamma at       │                  │                  │
+│   location       │   Fig. (11)      │   Fig. (18)      │
+│                  │   μ^R, σ^R       │   μ^θ, σ^θ       │
+│                  │   (time₂)        │   (time₂)        │
+│                  ├──────────────────┼──────────────────┤
+│                  │                  │                  │
+│                  │   Fig. (12)      │   Fig. (19)      │
+│                  │   μ^R vs σ^R     │   μ^θ vs σ^θ     │
+│                  │   correlation    │   correlation    │
+└──────────────────┴──────────────────┴──────────────────┘
+
+
+GRIDSPEC IMPLEMENTATION:
+========================
+
+GridSpec(7 rows, 3 columns)
+
+Column 0 (Left):
+  - Row 0: Fig. (1)
+  - Row 1: Fig. (2)
+  - Row 2: Fig. (3)
+  - Row 3-4: Fig. (4)  [spans 2 rows, taller]
+  - Row 5-6: Fig. (5)  [spans 2 rows, taller]
+
+Column 1 (Middle):
+  - Row 0: Fig. (6)
+  - Row 1: Fig. (7)
+  - Row 2: Fig. (8)
+  - Row 3: Fig. (9)
+  - Row 4: Fig. (10)
+  - Row 5: Fig. (11)
+  - Row 6: Fig. (12)
+
+Column 2 (Right):
+  - Row 0: Fig. (13)
+  - Row 1: Fig. (14)
+  - Row 2: Fig. (15)
+  - Row 3: Fig. (16)
+  - Row 4: Fig. (17)
+  - Row 5: Fig. (18)
+  - Row 6: Fig. (19)
+
+
+CODE MAPPING:
+=============
+
+gs = gridspec.GridSpec(7, 3, ...)
+
+# Column 1
+self.ax1 = self.fig.add_subplot(gs[0, 0])     # Fig 1
+self.ax2 = self.fig.add_subplot(gs[1, 0])     # Fig 2
+self.ax3 = self.fig.add_subplot(gs[2, 0])     # Fig 3
+self.ax4 = self.fig.add_subplot(gs[3:5, 0])   # Fig 4 (rows 3-4)
+self.ax5 = self.fig.add_subplot(gs[5:7, 0])   # Fig 5 (rows 5-6)
+
+# Column 2
+self.ax6 = self.fig.add_subplot(gs[0, 1])     # Fig 6
+self.ax7 = self.fig.add_subplot(gs[1, 1])     # Fig 7
+self.ax8 = self.fig.add_subplot(gs[2, 1])     # Fig 8
+self.ax9 = self.fig.add_subplot(gs[3, 1])     # Fig 9
+self.ax10 = self.fig.add_subplot(gs[4, 1])    # Fig 10
+self.ax11 = self.fig.add_subplot(gs[5, 1])    # Fig 11
+self.ax12 = self.fig.add_subplot(gs[6, 1])    # Fig 12
+
+# Column 3
+self.ax13 = self.fig.add_subplot(gs[0, 2])    # Fig 13
+self.ax14 = self.fig.add_subplot(gs[1, 2])    # Fig 14
+self.ax15 = self.fig.add_subplot(gs[2, 2])    # Fig 15
+self.ax16 = self.fig.add_subplot(gs[3, 2])    # Fig 16
+self.ax17 = self.fig.add_subplot(gs[4, 2])    # Fig 17
+self.ax18 = self.fig.add_subplot(gs[5, 2])    # Fig 18
+self.ax19 = self.fig.add_subplot(gs[6, 2])    # Fig 19
+
+
+INTERACTIVE ELEMENTS:
+=====================
+
+1. Click on Fig. (1) → Select time₁ (orange) or time₂ (green)
+   - Updates: Fig. 6-8, 13-15 (for time₁)
+   - Updates: Fig. 9-11, 16-18 (for time₂)
+   - Updates: Fig. 12, 19 (when both selected)
+
+2. Click on Fig. (4) → Select radial location (red line)
+   - Updates: Fig. 5 (gamma at that radius)
+
+3. Reset buttons:
+   - "Reset Time Selections" → Clear time₁ and time₂
+   - "Reset Radial Selection" → Clear radial location
+
+
+PANEL DEPENDENCIES:
+===================
+
+Always visible:
+  - Fig. 1, 2, 3, 4, 5
+
+Requires time₁:
+  - Fig. 6, 7, 8 (radial analysis)
+  - Fig. 13, 14, 15 (poloidal analysis)
+
+Requires time₂:
+  - Fig. 9, 10, 11 (radial analysis)
+  - Fig. 16, 17, 18 (poloidal analysis)
+
+Requires both time₁ and time₂:
+  - Fig. 12 (radial correlation)
+  - Fig. 19 (poloidal correlation)
+
+Requires radial location:
+  - Fig. 5 (enhanced display)
+
+
+VERIFICATION CHECKLIST:
+=======================
+
+✓ Column 1 has 5 panels (1-5)
+✓ Column 2 has 7 panels (6-12)
+✓ Column 3 has 7 panels (13-19)
+✓ Fig. 4 is taller (spans rows 3-4)
+✓ Fig. 5 is taller (spans rows 5-6)
+✓ Fig. 1 is clickable for time selection
+✓ Fig. 4 is clickable for radial selection
+✓ Layout matches your specification image exactly
